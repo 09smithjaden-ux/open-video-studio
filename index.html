@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11110f">
+    <title>Open Video Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Open Video Studio home">
+        <span class="brand-mark">O</span>
+        <span>OPEN VIDEO <span class="muted">STUDIO</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="free-label"><span class="status-dot"></span> LOCAL &amp; FREE</span>
+        <a class="github-link" href="https://github.com/09smithjaden-ux/open-video-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-heading">WORKSPACE</div>
+        <button class="nav-item active"><span>✳</span> Create video</button>
+        <div class="sidebar-heading connection-heading">CONNECTION</div>
+        <label class="field-label" for="server-url">ComfyUI server</label>
+        <div class="server-field">
+          <input id="server-url" type="url" value="http://127.0.0.1:8188" autocomplete="url">
+          <button id="connect-button" class="icon-button" aria-label="Connect to ComfyUI" title="Connect">↗</button>
+        </div>
+        <div id="connection-status" class="connection-status"><span class="status-dot offline"></span> Not connected</div>
+
+        <div class="sidebar-note">
+          <span class="note-icon">⌘</span>
+          <strong>Your machine, your models.</strong>
+          <p>Generation runs on your local ComfyUI setup. No cloud fees, API keys, or account required.</p>
+        </div>
+        <footer class="sidebar-footer">OPEN SOURCE&nbsp; · &nbsp;NO SUBSCRIPTION</footer>
+      </aside>
+
+      <section class="studio">
+        <div class="eyebrow">LOCAL AI VIDEO GENERATION</div>
+        <h1>Make something<br><span>moving.</span></h1>
+        <p class="intro">Describe your shot, connect your workflow, and create on your own hardware.</p>
+
+        <div class="panel prompt-panel">
+          <div class="panel-title"><span class="step">01</span><div><strong>Describe your video</strong><small>Be specific about subject, movement, and atmosphere</small></div></div>
+          <label class="sr-only" for="prompt">Video prompt</label>
+          <textarea id="prompt" maxlength="8000" placeholder="A lone astronaut walks across a quiet desert at dusk, dust drifting in the wind, cinematic wide shot..."></textarea>
+          <div class="prompt-bottom">
+            <label class="negative-label" for="negative-prompt">Negative prompt <span>(optional)</span></label>
+            <span id="prompt-count">0 / 8,000</span>
+          </div>
+          <input id="negative-prompt" class="negative-input" type="text" placeholder="Blurry, low quality, distorted...">
+        </div>
+
+        <div class="panel workflow-panel">
+          <div class="panel-title"><span class="step">02</span><div><strong>Load your workflow</strong><small>Use a ComfyUI API-format JSON workflow</small></div></div>
+          <label class="upload-area" for="workflow-file">
+            <span class="upload-icon">＋</span>
+            <span><strong id="workflow-name">Choose workflow JSON</strong><small>In ComfyUI: Save (API Format)</small></span>
+            <span class="browse-button">Browse</span>
+          </label>
+          <input id="workflow-file" class="sr-only" type="file" accept="application/json,.json">
+          <details class="workflow-details">
+            <summary>Workflow setup</summary>
+            <p>In the workflow's text fields, use <code>{{PROMPT}}</code> and <code>{{NEGATIVE_PROMPT}}</code> where the studio should insert your text. Configure model, duration, size, and other options in ComfyUI before exporting.</p>
+          </details>
+        </div>
+
+        <button id="generate-button" class="generate-button" disabled><span>✳</span> Generate video <span class="button-hint">LOCAL</span></button>
+        <p class="fine-print">Runs on your GPU or CPU. Time and hardware needs depend on your model and workflow.</p>
+      </section>
+
+      <aside class="results">
+        <div class="results-header"><div><div class="eyebrow">YOUR CREATIONS</div><h2>Results</h2></div><span id="result-count" class="result-count">0</span></div>
+        <div id="result-list" class="result-list">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-art"><span class="play-triangle"></span><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div>
+            <strong>Your canvas is clear</strong>
+            <p>Generated videos and previews will appear here.</p>
+          </div>
+        </div>
+        <div class="results-foot">OUTPUTS STAY ON THIS DEVICE</div>
+      </aside>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
